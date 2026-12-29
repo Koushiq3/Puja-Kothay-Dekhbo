@@ -224,6 +224,7 @@ button{cursor:pointer}
 .tl .tb{flex:1;min-width:0}
 .tl .fw{width:40px;height:40px;flex:none}
 .tl .fi{width:40px;height:40px}
+.apx{opacity:.7;font-size:.88em}
 .upnext{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:6px 0 20px}
 .un-k{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;font-size:.82rem;font-weight:700;letter-spacing:.16em;color:var(--accent)}
 .un-k::before,.un-k::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -388,6 +389,14 @@ button{cursor:pointer}
 .rk-d span strong{font-size:1.08rem;font-weight:600;color:var(--fg);letter-spacing:.01em}
 .rk-d span small{font-size:.98rem;font-weight:500;color:var(--fg);opacity:.8;letter-spacing:.01em}
 .rk-d li.past{opacity:.55}
+.rk-cd{margin:4px 0 14px;padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center}
+.rk-cdl{font-weight:700;color:var(--accent);margin-bottom:8px;line-height:1.4}
+.rk-cd .cd-hms{font-family:'Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif}
+.rk-cd .cd-hms b{font-size:2rem;font-weight:700;color:var(--fg)}
+.rk-cd .cd-hms div{min-width:3.6rem}
+.rk-d span small.rk-tm{font-size:.86rem;opacity:.7}
+.rk-mt{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 10px;text-align:center;line-height:1.95;font-weight:600;color:var(--fg)}
+.rk-mm{margin-top:8px;font-size:.9rem;color:var(--muted);line-height:1.65}
 .rk-d li.now b,.rk-d li.now span strong,.rk-d li.now span small,.rk-d li.now .tm{color:var(--accent);opacity:1}
 .rk-d .tm{margin-left:auto;font-style:normal;font-weight:600;font-size:1.05rem;letter-spacing:.01em;color:var(--fg);white-space:nowrap}
 .rk-d em{font-style:normal;font-size:.78rem;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
@@ -404,6 +413,12 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
+
+/* Soft aqua card borders (Durga: light, Kali: muted for the dark theme) */
+:root[data-fest="durga"] .card:not([aria-pressed="true"]){border-color:#A9D1CC}
+:root[data-fest="durga"] .detail{border-color:#A9D1CC}
+:root[data-fest="kali"] .card:not([aria-pressed="true"]){border-color:#2E6A70}
+:root[data-fest="kali"] .detail{border-color:#2E6A70}
 </style>
 </head>
 <body>
@@ -608,6 +623,7 @@ var PUJAS=[
 ];
 
 /* 2026 calendar. Dates follow published calendars and may shift by a day. */
+var HIDE_YEAR=2026;
 var CAL=[
  {k:'saraswati',bn:'সরস্বতী পূজা',en:'Saraswati Puja',s:[2026,0,23]},
  {k:'shivaratri',bn:'মহা শিবরাত্রি',en:'Maha Shivaratri',s:[2026,1,15]},
@@ -619,17 +635,29 @@ var CAL=[
  {k:'lakshmi',bn:'লক্ষ্মী পূজা (কোজাগরী)',en:'Lakshmi Puja (Kojagari)',s:[2026,9,25]},
  {k:'kali',bn:'কালী পূজা ও দীপাবলি',en:'Kali Puja & Diwali',s:[2026,10,8]},
  {k:'bhai',bn:'ভাই ফোঁটা',en:'Bhai Phota',s:[2026,10,11]},
- {k:'rash',bn:'রাস পূর্ণিমা (কার্তিক পূর্ণিমা)',en:'Rash Purnima (Kartik Purnima)',s:[2026,10,24]}
+ {k:'rash',bn:'রাস পূর্ণিমা (কার্তিক পূর্ণিমা)',en:'Rash Purnima (Kartik Purnima)',s:[2026,10,24]},
+ {k:'makar',bn:'মকর সংক্রান্তি (পৌষ সংক্রান্তি)',en:'Makar Sankranti (Poush Sankranti)',s:[2027,0,14],a:1},
+ {k:'saraswati',bn:'সরস্বতী পূজা',en:'Saraswati Puja',s:[2027,1,11],a:1},
+ {k:'shivaratri',bn:'মহা শিবরাত্রি',en:'Maha Shivaratri',s:[2027,2,6],a:1},
+ {k:'holi',bn:'দোল যাত্রা ও হোলি',en:'Dol Jatra & Holi',s:[2027,2,22],a:1},
+ {k:'rath',bn:'রথযাত্রা',en:'Rath Yatra',s:[2027,6,5],a:1},
+ {k:'janmashtami',bn:'জন্মাষ্টমী',en:'Janmashtami',s:[2027,7,25]},
+ {k:'mahalaya',bn:'মহালয়া',en:'Mahalaya',s:[2027,8,30],a:1},
+ {k:'durga',bn:'দুর্গাপূজা',en:'Durga Puja',s:[2027,9,5],e:[2027,9,10]},
+ {k:'lakshmi',bn:'লক্ষ্মী পূজা (কোজাগরী)',en:'Lakshmi Puja (Kojagari)',s:[2027,9,14],a:1},
+ {k:'kali',bn:'কালী পূজা ও দীপাবলি',en:'Kali Puja & Diwali',s:[2027,9,28],a:1},
+ {k:'bhai',bn:'ভাই ফোঁটা',en:'Bhai Phota',s:[2027,9,31],a:1},
+ {k:'rash',bn:'রাস পূর্ণিমা (কার্তিক পূর্ণিমা)',en:'Rash Purnima (Kartik Purnima)',s:[2027,10,14],a:1}
 ];
 
 var S={
- bn:{name:'পূজা কোথায় দেখব',intro:'ঠিকানা থেকে পথ, পথ থেকে প্রতিমা। এই যাত্রায় আমরা আছি আপনার সাথে।',dev:'Developed by Koushiq Das',geo:'কিছু স্থানের অবস্থান উইকিপিডিয়ার কোঅর্ডিনেট থেকে নেওয়া, বাকিগুলো আনুমানিক।',d27r:'৪ থেকে ৯ অক্টোবর ২০২৭',tag:'ঢাকার পূজা, আপনার কাছেই',kali:'কালী পূজা',durga:'দুর্গাপূজা',cal:'উৎসব ক্যালেন্ডার',
+ bn:{name:'পূজা কোথায় দেখব',intro:'ঠিকানা থেকে পথ, পথ থেকে প্রতিমা। এই যাত্রায় আমরা আছি আপনার সাথে।',dev:'Developed by Koushiq Das',geo:'কিছু স্থানের অবস্থান উইকিপিডিয়ার কোঅর্ডিনেট থেকে নেওয়া, বাকিগুলো আনুমানিক।',d27r:'৫ থেকে ১০ অক্টোবর ২০২৭',tag:'ঢাকার পূজা, আপনার কাছেই',kali:'কালী পূজা',durga:'দুর্গাপূজা',cal:'উৎসব ক্যালেন্ডার',
   search:'পূজা খুঁজুন',searchPh:'মন্দির বা এলাকার নাম লিখুন',where:'আপনি এখন কোথায়?',wherePh:'এলাকার নাম, যেমন শাহিনবাগ',
   live:'লাইভ লোকেশন',liveFail:'এই ডেমোতে লাইভ লোকেশন চালু নেই। এলাকার নাম লিখে দিন।',
   youAre:'আপনার অবস্থান',exHint:'উদাহরণ হিসেবে বসানো, আপনার এলাকা লিখে বদলান।',unknownArea:'এই নামের এলাকা তালিকায় নেই।',
-  daysLeft:'দিন বাকি',uD:'দিন',uH:'ঘণ্টা',uM:'মিনিট',uS:'সেকেন্ড',diyaNote:'প্রতিদিন একটা করে প্রদীপ জ্বলছে',d27end:'দুর্গাপূজা ২০২৭ শুরু হয়ে গেছে',upLabel:'আসন্ন উৎসব',yearEnd:'২০২৬ এর সব উৎসব শেষ। ২০২৭ এর উৎসব শীঘ্রই যোগ হবে।',kaliToday:'আজ কালী পূজা',kaliOver:'এ বছরের কালী পূজা শেষ',kaliDate:'৮ নভেম্বর ২০২৬, রবিবার',
+  daysLeft:'দিন বাকি',apx:'আনুমানিক',uD:'দিন',uH:'ঘণ্টা',uM:'মিনিট',uS:'সেকেন্ড',diyaNote:'প্রতিদিন একটা করে প্রদীপ জ্বলছে',d27end:'দুর্গাপূজা ২০২৭ শুরু হয়ে গেছে',upLabel:'আসন্ন উৎসব',yearEnd:'২০২৬ এর সব উৎসব শেষ। ২০২৭ এর উৎসব শীঘ্রই যোগ হবে।',kaliToday:'আজ কালী পূজা',kaliOver:'এ বছরের কালী পূজা শেষ',kaliDate:'২৮ অক্টোবর ২০২৭, বৃহস্পতিবার (আনুমানিক)',
   d27:'দুর্গাপূজা ২০২৭',d27a:'মহানবমী',d27b:'বিজয়া দশমী',d27exp:'প্রত্যাশিত',
-  d27note:'পাঁচ দিনের পূজা বিজয়া দশমীতে শেষ হয়। চূড়ান্ত তারিখ সরকারি ছুটির ঘোষণার পর ঠিক হবে। ষষ্ঠী প্রায় ৪–৫ অক্টোবর, তারিখটা আমাদের হিসাব, নিশ্চিত নয়।',
+  d27note:'পাঁচ দিনের পূজা বিজয়া দশমীতে শেষ হয়। সরকারি ছুটির তালিকা অনুযায়ী মহানবমী ৯ অক্টোবর ও বিজয়া দশমী ১০ অক্টোবর ২০২৭, তাই ষষ্ঠী ৫ অক্টোবর।',
   d27now:'২০২৬ এর দুর্গাপূজা শেষ হয়েছে (বিজয়া দশমী ২১ অক্টোবর)।',
   dd:['ষষ্ঠী','সপ্তমী','অষ্টমী','নবমী','দশমী'],
   list:'তালিকা',map:'ম্যাপ',count:function(n){return n},near:'আপনার অবস্থান থেকে কাছের ক্রমে',
@@ -644,7 +672,7 @@ var S={
   back:'ফিরে যান',entry:'প্রবেশপথ',entryLbl:'ম্যাপে এলাকার প্রবেশপথ দেখুন',localNote:'আপনার ফোনে সংরক্ষিত। সবার জন্য এখনও দেখা যাবে না।',nTemple:'মন্দির',nMandap:'মণ্ডপ',secTemple:'মন্দির',secMandap:'মণ্ডপ',
   emptyArea:'এই এলাকার মণ্ডপের নাম এখনো যোগ হয়নি। আপনি জানলে যোগ করুন।',
   emptyMandap:'এখনো কোনো মণ্ডপ যোগ হয়নি। আপনার পাড়া বা সংঘের পূজার নাম প্রথমে যোগ করুন।',
-  calTitle:'২০২৬ সালের উৎসবমালা',fAll:'সব',fDone:'সম্পন্ন',fLeft:'বাকি আছে',
+  calTitle:'২০২৭ সালের উৎসবমালা',fAll:'সব',fDone:'সম্পন্ন',fLeft:'বাকি আছে',
   done:'সম্পন্ন',liveNow:'এখন চলছে',todayL:'আজ',upIn:function(d){return d===1?'আগামীকাল':'আর '+n(d)+' দিন বাকি'},left:function(d){return d===1?'আগামীকাল':'আর '+n(d)+' দিন'},
   sum:function(a,b){return a+'টি সম্পন্ন · '+b+'টি বাকি আছে'},
   calNote:'তারিখ পঞ্জিকা ও সরকারি ঘোষণা অনুযায়ী একদিন এদিক-ওদিক হতে পারে। ২০২৬ শেষ হলে ২০২৭ এর উৎসব যোগ হবে।',
@@ -652,13 +680,13 @@ var S={
   fLink:'গুগল ম্যাপ লিঙ্ক (ঐচ্ছিক)',fLinkHint:'Google Maps-এ জায়গাটা খুলে Share চেপে লিঙ্ক কপি করুন, তারপর এখানে পেস্ট করুন।',badLink:'লিঙ্কটা https দিয়ে শুরু হতে হবে।',
   fNote:'ডেমোতে এটি শুধু আপনার ব্রাউজারে থাকে। আসল অ্যাপে অ্যাডমিন দেখে অনুমোদন দিলে সবার জন্য প্রকাশ হবে।',
   cancel:'বাতিল',submit:'জমা দিন',added:'জমা হয়েছে। অনুমোদনের অপেক্ষায়।'},
- en:{name:'Puja Kothay Dekhbo',intro:'From the right address to the perfect route, we\'re with you all the way to the celebration.',dev:'Developed by Koushiq Das',geo:'Some positions come from Wikipedia coordinates, the rest are approximate.',d27r:'4 to 9 October 2027',tag:'Dhaka pujas, near you',kali:'Kali Puja',durga:'Durga Puja',cal:'Festival Calendar',
+ en:{name:'Puja Kothay Dekhbo',intro:'From the right address to the perfect route, we\'re with you all the way to the celebration.',dev:'Developed by Koushiq Das',geo:'Some positions come from Wikipedia coordinates, the rest are approximate.',d27r:'5 to 10 October 2027',tag:'Dhaka pujas, near you',kali:'Kali Puja',durga:'Durga Puja',cal:'Festival Calendar',
   search:'Find a puja',searchPh:'Type a temple or area name',where:'Where are you now?',wherePh:'Area name, e.g. Shahinbagh',
   live:'Live location',liveFail:'Live location is off in this demo. Type your area instead.',
   youAre:'Your location',exHint:'Placed as an example. Type your own area to change it.',unknownArea:'That area is not in the list.',
-  daysLeft:'days to go',uD:'Days',uH:'Hours',uM:'Min',uS:'Sec',diyaNote:'One more diya lights up every day',d27end:'Durga Puja 2027 has begun',upLabel:'Upcoming',yearEnd:'All 2026 festivals are done. The 2027 festivals will be added soon.',kaliToday:'Kali Puja is today',kaliOver:'This year’s Kali Puja is over',kaliDate:'Sunday, 8 November 2026',
+  apx:'approx.',daysLeft:'days to go',uD:'Days',uH:'Hours',uM:'Min',uS:'Sec',diyaNote:'One more diya lights up every day',d27end:'Durga Puja 2027 has begun',upLabel:'Upcoming',yearEnd:'All 2026 festivals are done. The 2027 festivals will be added soon.',kaliToday:'Kali Puja is today',kaliOver:'This year’s Kali Puja is over',kaliDate:'Thursday, 28 October 2027 (approximate)',
   d27:'Durga Puja 2027',d27a:'Maha Navami',d27b:'Bijoya Dashami',d27exp:'expected',
-  d27note:'The five-day puja ends on Bijoya Dashami. Final dates are set once the government announces the holidays. Shashthi should be around 4–5 October, which is our own estimate and not confirmed.',
+  d27note:'The five-day puja ends on Bijoya Dashami. Per the government holiday list, Maha Navami is 9 October and Bijoya Dashami is 10 October 2027, so Shashthi is 5 October.',
   d27now:'Durga Puja 2026 has ended (Bijoya Dashami was 21 October).',
   dd:['Shashthi','Saptami','Ashtami','Navami','Dashami'],
   list:'List',map:'Map',count:function(n){return n},near:'Nearest to your location first',
@@ -673,7 +701,7 @@ var S={
   back:'Back',entry:'Entry point',entryLbl:'View the area entry point on the map',localNote:'Saved on your phone only. Not yet visible to others.',nTemple:'temples',nMandap:'mandaps',secTemple:'Temples',secMandap:'Mandaps',
   emptyArea:'No mandap names have been added for this area yet. Add one if you know it.',
   emptyMandap:'No mandaps added yet. Be the first to add your neighbourhood or club puja.',
-  calTitle:'Festivals of 2026',fAll:'All',fDone:'Completed',fLeft:'Upcoming',
+  calTitle:'Festivals of 2027',fAll:'All',fDone:'Completed',fLeft:'Upcoming',
   done:'Completed',liveNow:'Happening now',todayL:'Today',upIn:function(d){return d===1?'Tomorrow':d+' days to go'},left:function(d){return d===1?'Tomorrow':'In '+d+' days'},
   sum:function(a,b){return a+' completed · '+b+' upcoming'},
   calNote:'Dates follow published calendars and official announcements and may shift by a day. The 2027 festivals will be added once 2026 ends.',
@@ -766,6 +794,7 @@ $('splash').addEventListener('click',closeSplash);
 function diyaSvg(lit,i){return '<svg class="diya'+(lit?' lit':'')+'" style="--i:'+(i||0)+'" viewBox="0 0 36 40" aria-hidden="true"><g class="fg"><path class="flame" d="M18 3C23 10 24 14.5 18 21C12 14.5 13 10 18 3Z"/></g><rect class="wick" x="17" y="19" width="2" height="6" rx="1"/><path class="bowl" d="M2 24Q5 36 18 36Q31 36 34 24Q26 28 18 28Q10 28 2 24Z"/></svg>'}
 /* ---------- festival icons (inline SVG, each with its own small animation) ---------- */
 var FI={
+ makar:'<g class="bob"><path d="M20 3L30 14L20 27L10 14z" fill="var(--icg)" stroke="var(--ic)" stroke-width="2" stroke-linejoin="round"/><path d="M20 3V27M10 14H30" stroke="var(--ic)" stroke-width="1.4"/><path d="M20 27Q16 31 20 34Q24 37 20 39" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round"/></g>',
  saraswati:'<g class="sway"><ellipse cx="11" cy="29" rx="7" ry="6" fill="none" stroke="var(--ic)" stroke-width="2.4"/><line x1="16" y1="25" x2="33" y2="9" stroke="var(--ic)" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="8" r="2.6" fill="var(--ic)"/><line x1="9" y1="26" x2="28" y2="13" stroke="var(--muted)" stroke-width="1"/></g><circle class="note n1" cx="30" cy="32" r="2" fill="var(--ic)"/><circle class="note n2" cx="22" cy="35" r="1.6" fill="var(--ic)"/>',
  shivaratri:'<circle class="halo" cx="20" cy="22" r="15" fill="var(--icg)"/><path d="M20 5V36" stroke="var(--ic)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 10Q11 20 20 20Q29 20 29 10" fill="none" stroke="var(--ic)" stroke-width="2.4" stroke-linecap="round"/><path d="M11 10V6M29 10V6" stroke="var(--ic)" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4l-2.6 4h5.2z" fill="var(--ic)"/><path d="M15 30H25" stroke="var(--ic)" stroke-width="2" stroke-linecap="round"/>',
  holi:'<circle class="splat" cx="11" cy="12" r="9" fill="#E5457A"/><circle class="splat s2" cx="29" cy="11" r="8" fill="#F4C430"/><circle class="splat s3" cx="30" cy="29" r="9" fill="#3DA5D9"/><circle class="splat s4" cx="10" cy="29" r="8" fill="#4CAF50"/><circle class="splat s5" cx="20" cy="20" r="7" fill="#A855F7"/><circle class="drop" cx="20" cy="20" r="2" fill="#E5457A" style="--dx:-18px;--dy:-14px;animation-delay:0s"/><circle class="drop" cx="20" cy="20" r="2" fill="#F4C430" style="--dx:16px;--dy:-18px;animation-delay:0.3s"/><circle class="drop" cx="20" cy="20" r="2" fill="#3DA5D9" style="--dx:19px;--dy:10px;animation-delay:0.6s"/><circle class="drop" cx="20" cy="20" r="2" fill="#4CAF50" style="--dx:-16px;--dy:16px;animation-delay:0.9s"/><circle class="drop" cx="20" cy="20" r="2" fill="#A855F7" style="--dx:0px;--dy:-21px;animation-delay:1.2s"/><circle class="drop" cx="20" cy="20" r="2" fill="#F29BB5" style="--dx:21px;--dy:-3px;animation-delay:1.5s"/><circle class="drop" cx="20" cy="20" r="2" fill="#FF8A3D" style="--dx:-21px;--dy:0px;animation-delay:1.8s"/><circle class="drop" cx="20" cy="20" r="2" fill="#2FB59A" style="--dx:3px;--dy:21px;animation-delay:2.1s"/>',
@@ -786,12 +815,12 @@ function tabIcon(f){
  return '<svg '+a+'><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01" stroke-width="2.6"/></svg>'}
 
 /* ---------- live countdown (target is local Dhaka midnight, UTC+6) ---------- */
-var TARGETS={kali:Date.parse('2026-11-08T00:00:00+06:00'),durga:Date.parse('2027-10-04T00:00:00+06:00')};
-var TOTAL_DIYAS=13;
+var TARGETS={kali:Date.parse('2027-10-28T00:00:00+06:00'),durga:Date.parse('2027-10-05T00:00:00+06:00')};
+var TOTAL_DIYAS=3;
 function split(ms){var s=Math.floor(Math.max(0,ms)/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
 function p2(x){return n(x<10?'0'+x:x)}
-function litCount(ms){if(ms<=0)return TOTAL_DIYAS;return Math.max(0,Math.min(TOTAL_DIYAS,TOTAL_DIYAS-1-split(ms).d))}
-var WINDOW={kali:30*864e5,durga:365*864e5};
+function litCount(ms){return TOTAL_DIYAS}
+var WINDOW={kali:365*864e5,durga:365*864e5};
 function pct(ms){return Math.max(0,Math.min(100,100*(1-ms/WINDOW[st.fest])))}
 function cdHTML(p,ms){var t=T();
  return '<div class="cdx" role="timer" id="cd"><div class="cd-days"><b data-u="d">'+n(p.d)+'</b><span>'+t.daysLeft+'</span></div>'
@@ -807,7 +836,7 @@ function renderCount(){
   st.lit=litCount(ms);var row='';
   for(var i=0;i<TOTAL_DIYAS;i++)row+=diyaSvg(i<st.lit,i);
   if(!ended)html='<div class="cd-label">'+t.kali+'</div><div class="cd-date">'+t.kaliDate+'</div>'+cdHTML(p,ms)+'<div class="diyas">'+row+'</div>';
-  else{var tdy=Date.now()<TARGETS.kali+864e5+10*6e4;html='<div class="cd-label">'+(tdy?t.kaliToday:t.kaliOver)+'</div>'+(tdy?kpBoxes():'')+'<div class="diyas">'+row+'</div>'}
+  else{var tdy=Date.now()<TARGETS.kali+864e5+10*6e4;html='<div class="cd-label">'+(tdy?t.kaliToday:t.kaliOver)+'</div>'+''+'<div class="diyas">'+row+'</div>'}
  }else{
   var NAV=[2027,9,8],chips=t.dd.map(function(x){return '<span>'+x+'</span>'}).join('');
   if(!ended)html='<div class="cd-label">'+t.d27+'</div>'+cdHTML(p,ms)+'<div class="days">'+chips+'</div>';
@@ -815,7 +844,7 @@ function renderCount(){
  }
  c.innerHTML=html}
 function tick(){
- if(st.fest==='cal'){var dk=today0().getTime();if(dk!==st.dayKey){st.dayKey=dk;renderCal()}return}
+ if(st.fest==='cal'){var dk=today0().getTime();if(dk!==st.dayKey){st.dayKey=dk;renderCal()}rkTick();return}
  var ms=TARGETS[st.fest]-Date.now();
  if((ms<=0)!==st.cdEnded){renderCount();return}
  if(ms<=0)return;
@@ -962,7 +991,7 @@ function calStatus(c){
 function statusText(s){var t=T();if(s.k==='done')return t.done;if(s.k==='live')return s.today?t.todayL:t.liveNow;return t.left(s.d)}
 var TICK_SVG='<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 5.2L4.2 7.4L8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var SP='';[[-30,0],[22,.5],[-12,1],[34,1.5],[-38,2],[8,2.4]].forEach(function(a){SP+='<i class="sp" style="--x:'+a[0]+'px;animation-delay:'+a[1]+'s"></i>'});
-function upDate(c){var d=new Date(c.s[0],c.s[1],c.s[2]),o=WD[st.lang][d.getDay()]+', '+n(c.s[2])+' '+MON[st.lang][c.s[1]];if(c.e)o+=' – '+n(c.e[2])+' '+MON[st.lang][c.e[1]];return o}
+function upDate(c){var d=new Date(c.s[0],c.s[1],c.s[2]),o=WD[st.lang][d.getDay()]+', '+n(c.s[2])+' '+MON[st.lang][c.s[1]]+(c.s[0]!==new Date().getFullYear()?' '+n(c.s[0]):'');if(c.e)o+=' – '+n(c.e[2])+' '+MON[st.lang][c.e[1]];;return o}
 function goOf(c){return c.k==='kali'||c.k==='durga'?c.k:''}
 var CHEV='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function nameLink(c,txt,cls){var g=goOf(c);return g?'<button type="button" class="'+cls+'" data-go="'+g+'">'+txt+' <span class="arr" aria-hidden="true">'+CHEV+'</span></button>':txt}
@@ -971,8 +1000,8 @@ function nameLink(c,txt,cls){var g=goOf(c);return g?'<button type="button" class
 var RK={
  d:[[2026,10,3,16,'5:18'],[2026,10,7,20,'5:16'],[2026,10,10,23,'5:15'],[2026,10,14,27,'5:13'],[2026,10,17,30,'5:12']],
  gm:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Loknath Brahmachari Ashram Baradi Sonargaon Narayanganj'),
- bn:{t:'রাখের উপবাস',h:'সারাদিন উপবাস, সন্ধ্যায় প্রদীপের আলো',p:'কার্তিকের শেষ পনেরো দিনে প্রতি মঙ্গল ও শনিবার ভক্তরা সারাদিন উপবাসে থাকেন। সন্ধ্যা নামলে আশ্রম প্রাঙ্গণে জ্বলে ওঠে প্রদীপ আর ধূপ। প্রচলিত বিশ্বাস, রোগব্যাধি থেকে রক্ষা পেতে এই ব্রতের কথা বলেছিলেন বাবা লোকনাথ নিজেই।',a:'কেউ একে বলেন কার্তিক ব্রত, কেউ গোঁসাইর উপবাস, কেউ ঘৃতপ্রদীপ প্রজ্বালন।',n:['১ম','২য়','৩য়','৪র্থ','৫ম'],m:'কার্তিক',today:'আজ',tt:'শ্রী শ্রী লোকনাথ ব্রহ্মচারীর আশ্রম',tp:'বারদী, সোনারগাঁও, নারায়ণগঞ্জ',note:'পঞ্জিকা ও আশ্রম ঘোষিত সময়সূচি অনুযায়ী।',lbl:'রাখের উপবাসের বিস্তারিত',th:'প্রদীপ জ্বালানোর সময়'},
- en:{t:'Rakher Upobash',h:'Fast through the day. Light a lamp at dusk.',p:'Every Tuesday and Saturday in the last fortnight of Kartik, devotees of Lokenath Baba go without food until sunset. Then the ashram courtyard glows with lamps and incense. Tradition says the Baba himself asked his followers to keep this vow, to stay safe from illness.',a:'You may hear it called Kartik Brata, Gosainer Upobash or Ghrita Pradip Prajwalan.',n:['1st','2nd','3rd','4th','5th'],m:'Kartik',today:'Today',tt:'Sri Sri Lokenath Brahmachari Ashram',tp:'Baradi, Sonargaon, Narayanganj',note:'As per the panjika and the schedule announced by the ashram.',lbl:'Rakher Upobash details',th:'Lamp-lighting time'}
+ bn:{t:'রাখের উপবাস',h:'সারাদিন উপবাস, সন্ধ্যায় প্রদীপের আলো',p:'কার্তিকের শেষ পনেরো দিনে প্রতি মঙ্গল ও শনিবার ভক্তরা সারাদিন উপবাসে থাকেন। সন্ধ্যা নামলে আশ্রম প্রাঙ্গণে জ্বলে ওঠে প্রদীপ আর ধূপ। প্রচলিত বিশ্বাস, রোগব্যাধি থেকে রক্ষা পেতে এই ব্রতের কথা বলেছিলেন বাবা লোকনাথ নিজেই।',a:'কেউ একে বলেন কার্তিক ব্রত, কেউ গোঁসাইর উপবাস, কেউ ঘৃতপ্রদীপ প্রজ্বালন।',n:['১ম','২য়','৩য়','৪র্থ','৫ম'],m:'কার্তিক',today:'আজ',tt:'শ্রী শ্রী লোকনাথ ব্রহ্মচারীর আশ্রম',tp:'বারদী, সোনারগাঁও, নারায়ণগঞ্জ',note:'পঞ্জিকা ও আশ্রম ঘোষিত সময়সূচি অনুযায়ী।',lbl:'রাখের উপবাসের বিস্তারিত',th:'',ordf:['প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ','পঞ্চম'],cdB:' উপবাস শুরু হতে বাকি',cdR:' উপবাস চলছে, প্রদীপ জ্বালাতে বাকি',cdD:'এ বছরের রাখের উপবাস সম্পন্ন',sD:'সম্পন্ন',sR:'চলছে',sN:'আসন্ন',tm1:'সকাল ৭টা · প্রদীপ বিকেল ',ukT:'সাধারণত যা লাগে',uk:['মাটির প্রদীপ','ঘি','ধূপ বা আগরবাতি','কলাপাতা','ফুল','ফল'],ukN:'এলাকা ও আশ্রমভেদে একটু আলাদা হতে পারে।',mtT:'প্রচলিত প্রণাম মন্ত্র',mtV:['যোগীন্দ্রায় নমস্তুভ্যং ত্যাগীশ্বরায় বৈ নমঃ।','ভূমানন্দস্বরূপায় লোকনাথায় নমো নমঃ॥','নমস্তে গুরুরূপায় নমস্তে ত্রিকালদর্শিনে।','নমস্তে শিবরূপায় ব্রহ্মাত্মনে নমো নমঃ॥'],mtM:'অর্থ: যোগীদের শ্রেষ্ঠ, ত্যাগীদের ঈশ্বর, পরমানন্দস্বরূপ লোকনাথকে বারবার প্রণাম। গুরুরূপে, ত্রিকালদর্শীরূপে, শিবরূপে, ব্রহ্মস্বরূপে তাঁকে প্রণাম।',mtN:'প্রদীপ জ্বালানোর পর এটি বলা হয়। শুদ্ধ পাঠ ও নিয়মের জন্য আশ্রম বা পুরোহিতের কাছে জেনে নিন।'},
+ en:{t:'Rakher Upobash',h:'Fast through the day. Light a lamp at dusk.',p:'Every Tuesday and Saturday in the last fortnight of Kartik, devotees of Lokenath Baba go without food until sunset. Then the ashram courtyard glows with lamps and incense. Tradition says the Baba himself asked his followers to keep this vow, to stay safe from illness.',a:'You may hear it called Kartik Brata, Gosainer Upobash or Ghrita Pradip Prajwalan.',n:['1st','2nd','3rd','4th','5th'],m:'Kartik',today:'Today',tt:'Sri Sri Lokenath Brahmachari Ashram',tp:'Baradi, Sonargaon, Narayanganj',note:'As per the panjika and the schedule announced by the ashram.',lbl:'Rakher Upobash details',th:'',ordf:['First','Second','Third','Fourth','Fifth'],cdB:' fast begins in',cdR:' fast is on. Lamp-lighting in',cdD:'This year’s Rakher Upobash is complete',sD:'Done',sR:'On now',sN:'Upcoming',tm1:'7:00 AM · lamp at ',ukT:'What you usually need',uk:['Clay lamp (pradip)','Ghee','Incense','Banana leaf','Flowers','Fruit'],ukN:'Can differ a little by place and ashram.',mtT:'A commonly recited prayer',mtV:['যোগীন্দ্রায় নমস্তুভ্যং ত্যাগীশ্বরায় বৈ নমঃ।','ভূমানন্দস্বরূপায় লোকনাথায় নমো নমঃ॥','নমস্তে গুরুরূপায় নমস্তে ত্রিকালদর্শিনে।','নমস্তে শিবরূপায় ব্রহ্মাত্মনে নমো নমঃ॥'],mtM:'Meaning: Repeated bows to Lokenath, the foremost of yogis, lord of the renouncers, whose nature is supreme bliss. Bows to him as guru, as seer of all three times, as Shiva, as the Brahman itself.',mtN:'Said after lighting the lamp. For the exact recitation and rules, please ask the ashram or a priest.'}
 };
 var KP={
  bn:{t:'কালী পূজা ও দীপাবলি',h:'অমাবস্যার রাতে মায়ের আরাধনা',p:'কালী পূজা হয় কার্তিকের অমাবস্যায়, মধ্যরাতের নিশীথ লগ্নে। এই লগ্নের সময় ঢাকার জন্য দেওয়া হলো।',s:'পূজা শুরু',e:'পূজা শেষ',ts:'অমাবস্যা তিথি শুরু',te:'অমাবস্যা তিথি শেষ',nis:'নিশীথ পূজা',lbl:'কালী পূজার বিস্তারিত',th:'ঢাকার সময় অনুযায়ী',note:'দৃক পঞ্জিকার ঢাকার হিসাব অনুযায়ী। পঞ্জিকাভেদে সময়ে তফাত হতে পারে, তাই মন্দিরের ঘোষণা দেখে নিন।',
@@ -1020,21 +1049,40 @@ function syncBp(){
  [].forEach.call(document.querySelectorAll('#upnext .bp-panel'),function(x){x.hidden=!st.bpu});
  [].forEach.call(document.querySelectorAll('[data-bpu]'),function(x){x.setAttribute('aria-expanded',!!st.bpu);x.classList.toggle('open',!!st.bpu)})}
 var RK_ICON='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/></svg>';
+function rkTimes(){return RK.d.map(function(x){var mm=('0'+(x[1]+1)).slice(-2),dd=('0'+x[2]).slice(-2),lt=x[4].split(':'),lh=('0'+(+lt[0]+12)).slice(-2),b=x[0]+'-'+mm+'-'+dd+'T';return{s:Date.parse(b+'07:00:00+06:00'),e:Date.parse(b+lh+':'+lt[1]+':00+06:00')}})}
+function rkState(now){var T=rkTimes(),i=0;while(i<T.length&&now>=T[i].e)i++;return{i:i,T:T,run:i<T.length&&now>=T[i].s}}
+function rkKey(s){return s.i>=RK.d.length?'done':s.i+(s.run?'r':'b')}
+function rkCdHTML(){
+ var L=RK[st.lang],t=T(),now=Date.now(),s=rkState(now),k=rkKey(s);
+ if(k==='done')return '<div class="rk-cd" id="rkCd" data-k="done"><div class="rk-cdl">'+L.cdD+'</div></div>';
+ var p=split((s.run?s.T[s.i].e:s.T[s.i].s)-now),u='';
+ if(p.d>0)u+='<div><b data-r="d">'+n(p.d)+'</b><small>'+t.uD+'</small></div><i>:</i>';
+ u+='<div><b data-r="h">'+p2(p.h)+'</b><small>'+t.uH+'</small></div><i>:</i><div><b data-r="m">'+p2(p.m)+'</b><small>'+t.uM+'</small></div><i>:</i><div><b data-r="s">'+p2(p.s)+'</b><small>'+t.uS+'</small></div>';
+ return '<div class="rk-cd" id="rkCd" data-k="'+k+'" role="timer"><div class="rk-cdl">'+L.ordf[s.i]+(s.run?L.cdR:L.cdB)+'</div><div class="cd-hms">'+u+'</div></div>'}
+function rkTick(){
+ var el=document.getElementById('rkCd');if(!el)return;
+ var now=Date.now(),s=rkState(now),k=rkKey(s);
+ if(el.dataset.k!==k){renderCal();return}
+ if(k==='done')return;
+ var p=split((s.run?s.T[s.i].e:s.T[s.i].s)-now);
+ if(!!el.querySelector('[data-r="d"]')!==(p.d>0)){renderCal();return}
+ var v={d:n(p.d),h:p2(p.h),m:p2(p.m),s:p2(p.s)};
+ [].forEach.call(el.querySelectorAll('b[data-r]'),function(b){var x=v[b.dataset.r];if(b.textContent!==x)b.textContent=x})}
 function rkPanel(){
- var L=RK[st.lang],t=T(),now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
- var rows=RK.d.map(function(x,i){var d=new Date(x[0],x[1],x[2]),k=d.getTime()<td?'past':d.getTime()===td?'now':'';
-  return '<li class="'+k+'"><b>'+L.n[i]+''+'</b><span><strong>'+n(x[3])+' '+L.m+'</strong><small>'+WD[st.lang][d.getDay()]+', '+n(x[2])+' '+MON[st.lang][x[1]]+'</small></span>'+'<i class="tm">'+(st.lang==='bn'?'বিকেল '+n(x[4]):x[4]+' PM')+'</i></li>'}).join('');
- return '<div class="rk-panel" id="rkPanel"'+(st.rk?'':' hidden')+'><h3>'+L.t+'</h3><div class="rk-h">'+L.h+'</div><p>'+L.p+'</p><p class="rk-a">'+L.a+'</p><div class="rk-th">'+L.th+'</div><ul class="rk-d">'+rows+'</ul><div class="rk-t"><div class="tn">'+L.tt+'</div><div class="tp">'+L.tp+'</div><a class="dirbtn" href="'+esc(RK.gm)+'" target="_blank" rel="noopener">'+ICON_DIR+t.dir+'</a></div><div class="rk-note">'+L.note+'</div></div>'}
+ var L=RK[st.lang],t=T(),rs=rkState(Date.now());
+ var rows=RK.d.map(function(x,i){var d=new Date(x[0],x[1],x[2]),k=i<rs.i?'past':(i===rs.i&&rs.run)?'now':'',chip=i<rs.i?L.sD:(i===rs.i&&rs.run)?L.sR:L.sN;
+  return '<li class="'+k+'"><b>'+L.n[i]+'</b><span><strong>'+n(x[3])+' '+L.m+'</strong><small>'+WD[st.lang][d.getDay()]+', '+n(x[2])+' '+MON[st.lang][x[1]]+'</small><small class="rk-tm">'+L.tm1+n(x[4])+(st.lang==='bn'?'':' PM')+'</small></span><i class="tm">'+chip+'</i></li>'}).join('');
+ return '<div class="rk-panel" id="rkPanel"'+(st.rk?'':' hidden')+'><h3>'+L.t+'</h3>'+rkCdHTML()+'<div class="rk-h">'+L.h+'</div><p>'+L.p+'</p><p class="rk-a">'+L.a+'</p><ul class="rk-d">'+rows+'</ul><div class="bp-sec">'+L.ukT+'</div><div class="bp-chips">'+L.uk.map(function(u){return '<span>'+u+'</span>'}).join('')+'</div><div class="rk-note">'+L.ukN+'</div><div class="bp-sec">'+L.mtT+'</div><div class="rk-mt">'+L.mtV.join('<br>')+'</div><div class="rk-mm">'+L.mtM+'</div><div class="rk-note">'+L.mtN+'</div><div class="rk-t" style="margin-top:14px"><div class="tn">'+L.tt+'</div><div class="tp">'+L.tp+'</div><a class="dirbtn" href="'+esc(RK.gm)+'" target="_blank" rel="noopener">'+ICON_DIR+t.dir+'</a></div><div class="rk-note">'+L.note+'</div></div>'}
 function renderCal(){
- var t=T(),items=CAL.map(function(c){return{c:c,s:calStatus(c)}});
+ var t=T(),items=CAL.filter(function(c){return c.s[0]!==HIDE_YEAR}).map(function(c){return{c:c,s:calStatus(c)}});
  var nd=items.filter(function(i){return i.s.k==='done'}).length,nl=items.length-nd;
  var next=null;items.forEach(function(i){if(!next&&i.s.k!=='done')next=i});
  $('calTitle').textContent=t.calTitle;
- $('upnext').innerHTML='<div class="upnext"><div class="un-k">'+t.upLabel+'</div>'+(next?'<div class="un-stage">'+festIcon(next.c.k)+SP+'</div><div class="un-name'+(next.c.k==='bhai'?' bpn':'')+'">'+nameLink(next.c,esc(nameOf(next.c)),'un-go')+(next.c.k==='bhai'?bpIcon(true):'')+'</div><div class="un-date">'+upDate(next.c)+'</div><div class="un-pill">'+(next.s.k==='left'?t.upIn(next.s.d):statusText(next.s))+'</div>'+(next.c.k==='bhai'?bpPanel(true):''):'<div class="un-name">'+t.yearEnd+'</div>')+'</div>';
+ $('upnext').innerHTML='<div class="upnext"><div class="un-k">'+t.upLabel+'</div>'+(next?'<div class="un-stage">'+festIcon(next.c.k)+SP+'</div><div class="un-name'+((next.c.k==='bhai'&&next.c.s[0]===2026)?' bpn':'')+'">'+nameLink(next.c,esc(nameOf(next.c)),'un-go')+((next.c.k==='bhai'&&next.c.s[0]===2026)?bpIcon(true):'')+'</div><div class="un-date">'+upDate(next.c)+'</div><div class="un-pill">'+(next.s.k==='left'?t.upIn(next.s.d):statusText(next.s))+'</div>'+((next.c.k==='bhai'&&next.c.s[0]===2026)?bpPanel(true):''):'<div class="un-name">'+t.yearEnd+'</div>')+'</div>';
  var out='';
  items.forEach(function(i){
   var k=i.s.k,cls=k==='left'?(i===next?'next':'left'):k;
-  var rk=i.c.k==='rash',kp=i.c.k==='kali',bp=i.c.k==='bhai';
+  var y26=i.c.s[0]===2026,rk=y26&&i.c.k==='rash',kp=y26&&i.c.k==='kali',bp=y26&&i.c.k==='bhai';
   out+='<li class="'+cls+(rk?' rk'+(st.rk?' open':''):'')+(kp?' kp'+(st.kp?' open':''):'')+(bp?' bp'+(st.bp?' open':''):'')+'"><span class="dot">'+(k==='done'?TICK_SVG:'')+'</span><span class="fw">'+festIcon(i.c.k)+'</span><div class="tb"><div class="tl-name'+((bp||rk||kp)?' bpn':'')+'">'+esc(nameOf(i.c))+(rk?'<button type="button" class="rk-ic" aria-expanded="'+(!!st.rk)+'" aria-controls="rkPanel" aria-label="'+RK[st.lang].lbl+'">'+RK_ICON+'</button>':'')+(kp?'<button type="button" class="rk-ic" aria-expanded="'+(!!st.kp)+'" aria-controls="kpPanel" aria-label="'+KP[st.lang].lbl+'">'+RK_ICON+'</button>':'')+(bp?bpIcon(false):'')+'</div><div class="tl-date">'+fmtRange(i.c.s,i.c.e)+'</div></div><span class="status">'+statusText(i.s)+'</span>'+(rk?rkPanel():'')+(kp?kpPanel():'')+(bp?bpPanel(false):'')+'</li>'});
  $('tl').innerHTML=out;
  }
